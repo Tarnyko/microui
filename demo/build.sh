@@ -17,7 +17,7 @@ VER="${ARG:3:4}"
 
 
 SDLFLAG="`pkg-config --libs sdl${VER}`"
-SDLCFLAGS="`pkg-config --cflags sdl${VER}`"
+SDLCFLAGS="`pkg-config --cflags --keep-system-cflags sdl${VER}`"
 if [ $VER == "3" ]; then
     SDLCFLAGS="$SDLCFLAGS $SDLCFLAGS/SDL3"
 fi
